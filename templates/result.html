@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Times New Roman', serif;
+        background-color: #e0f7fa; /* New background color (light blue) */
+        margin: 0;
+        padding: 0;
+        color: #333333;
+    }
+
+    table {
+        width: 80%;
+        margin: 40px auto;
+        border-collapse: collapse;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    th {
+        background-color: #ff6f61;
+        color: white;
+        font-size: 20px;
+        text-transform: uppercase;
+    }
+
+    td {
+        font-size: 18px;
+        color: #555555;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    audio {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #ff6f61;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 18px;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .button:hover {
+        background-color: #ff3b2f;
+        transform: scale(1.05);
+    }
+
+    .go-back {
+        display: block;
+        margin: 20px auto;
+        text-align: center;
+        font-size: 18px;
+        color: #ff6f61;
+        text-decoration: none;
+    }
+
+    .go-back:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<h2 style="text-align: center; font-size: 36px; color: #ff6f61; font-family: 'Cursive', cursive;">Result</h2>
+
+<table>
+    <tr>
+        <th>Extracted Text</th>
+        <td><pre>{{ text }}</pre></td>
+    </tr>
+    <tr>
+        <th>Translated Text (Tamil)</th>
+        <td><pre>{{ translations['ta'] }}</pre></td>
+    </tr>
+    <tr>
+        <th>Translated Text (Kannada)</th>
+        <td><pre>{{ translations['kn'] }}</pre></td>
+    </tr>
+    <tr>
+        <th>Translated Text (Hindi)</th>
+        <td><pre>{{ translations['hi'] }}</pre></td>
+    </tr>
+    <tr>
+        <th>Translated Text (Telugu)</th>
+        <td><pre>{{ translations['te'] }}</pre></td>
+    </tr>
+    <tr>
+        <th>Translated Text (Malayalam)</th>
+        <td><pre>{{ translations['ml'] }}</pre></td>
+    </tr>
+    <tr>
+        <th>Original Image</th>
+        <td><img src="{{ original_image }}" alt="Original Image"></td>
+    </tr>
+    <!-- <tr>
+        <th>Processed Image</th>
+        <td><img src="{{ processed_image }}" alt="Processed Image"></td>
+    </tr> -->
+    <tr>
+        <th>Listen to English Audio</th>
+        <td>
+            <audio controls>
+                <source src="{{ audio_urls['en'] }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </td>
+    </tr>
+    <tr>
+        <th>Listen to Tamil Audio</th>
+        <td>
+            <audio controls>
+                <source src="{{ audio_urls['ta'] }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </td>
+    </tr>
+    <tr>
+        <th>Listen to Kannada Audio</th>
+        <td>
+            <audio controls>
+                <source src="{{ audio_urls['kn'] }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </td>
+    </tr>
+    <tr>
+        <th>Listen to Hindi Audio</th>
+        <td>
+            <audio controls>
+                <source src="{{ audio_urls['hi'] }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </td>
+    </tr>
+    <tr>
+        <th>Listen to Telugu Audio</th>
+        <td>
+            <audio controls>
+                <source src="{{ audio_urls['te'] }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </td>
+    </tr>
+    <tr>
+        <th>Listen to Malayalam Audio</th>
+        <td>
+            <audio controls>
+                <source src="{{ audio_urls['ml'] }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </td>
+    </tr>
+    <tr>
+        <th>Download Audio Files</th>
+        <td>
+            <a href="{{ audio_urls['en'] }}" download class="button">Download English Audio</a>
+            <a href="{{ audio_urls['ta'] }}" download class="button">Download Tamil Audio</a>
+            <a href="{{ audio_urls['fr'] }}" download class="button">Download Kannada Audio</a>
+            <a href="{{ audio_urls['hi'] }}" download class="button">Download Hindi Audio</a>
+            <a href="{{ audio_urls['te'] }}" download class="button">Download Telugu Audio</a>
+            <a href="{{ audio_urls['ml'] }}" download class="button">Download Malayalam Audio</a>
+        </td>
+    </tr>
+</table>
+
+<!-- Go Back Button -->
+<a href="{{ url_for('home') }}" class="go-back">Go Back</a>
+{% endblock %}

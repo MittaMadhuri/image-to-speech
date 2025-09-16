@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Poppins', sans-serif; /* Modern font */
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4); /* Gradient background */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #333333; /* Dark text */
+        overflow: hidden; /* Hide overflow for star animation */
+    }
+
+    /* Star Animation */
+    .stars {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .stars span {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        background: white;
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+    }
+
+    /* Sign-Up Container */
+    .signup-container {
+        background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+        backdrop-filter: blur(10px); /* Frosted glass effect */
+        border-radius: 25px; /* Larger radius */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        width: 500px; /* Larger width */
+        padding: 50px; /* Increased padding */
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Heading */
+    h2 {
+        font-size: 40px; /* Larger heading */
+        margin-bottom: 30px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        color: #ff6f61; /* Vibrant heading color */
+    }
+
+    /* Labels */
+    label {
+        display: block;
+        margin: 15px 0 10px;
+        font-size: 20px; /* Larger font */
+        font-weight: bold;
+        color: #555555; /* Slightly darker label color */
+    }
+
+    /* Input Fields */
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 18px; /* Increased padding */
+        margin-bottom: 25px; /* Increased spacing */
+        border: 1px solid #cccccc; /* Light gray border */
+        border-radius: 10px; /* Larger radius */
+        background-color: #ffffff; /* Solid white background */
+        color: #333333; /* Dark text for visibility */
+        font-size: 18px; /* Larger font */
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        border-color: #ff6f61; /* Highlight border on focus */
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+        color: #aaaaaa; /* Placeholder color */
+    }
+
+    /* Button */
+    button {
+        width: 100%;
+        padding: 20px; /* Increased padding */
+        background-color: #ff6f61; /* Vibrant button color */
+        color: #ffffff; /* White text */
+        border: none;
+        border-radius: 10px; /* Larger radius */
+        font-size: 22px; /* Larger font */
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #ff3b2f; /* Darker red on hover */
+        transform: scale(1.05); /* Slightly enlarge the button */
+    }
+
+    /* Log In Link */
+    p {
+        margin-top: 30px; /* Increased spacing */
+        font-size: 20px; /* Larger font */
+        color: #555555; /* Gray text */
+    }
+
+    a {
+        color: #ff6f61; /* Vibrant link color */
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: #ff3b2f; /* Darker red on hover */
+    }
+
+    /* Real-Time Feedback */
+    .error-message {
+        color: #ff3b2f;
+        font-size: 16px; /* Larger font size */
+        margin-top: -10px;
+        margin-bottom: 10px;
+        display: none; /* Hidden by default */
+    }
+
+    .success-message {
+        color: #3cb371; /* Green success color */
+        font-size: 16px; /* Larger font size */
+        margin-top: -10px;
+        margin-bottom: 10px;
+        display: none; /* Hidden by default */
+    }
+</style>
+
+<!-- Star Animation -->
+<div class="stars" id="stars"></div>
+
+<!-- Sign-Up Form -->
+<div class="signup-container">
+    <h2>Sign Up</h2>
+    <form method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        <div class="error-message" id="username-error">Please enter a valid username.</div>
+        <div class="success-message" id="username-success">Username available!</div>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <div class="error-message" id="password-error">Password must be at least 8 characters long.</div>
+        <div class="success-message" id="password-success">Password is strong!</div>
+
+        <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Log In</a></p>
+</div>
+
+<script>
+    // Generate Stars Dynamically
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement('span');
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+        starsContainer.appendChild(star);
+    }
+
+    // Star Animation Following Mouse Cursor
+    document.addEventListener('mousemove', (e) => {
+        const stars = document.querySelectorAll('.stars span');
+        stars.forEach((star) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const starX = parseInt(star.style.left);
+            const starY = parseInt(star.style.top);
+
+            star.style.transform = `translate(${x / 50}px, ${y / 50}px)`; // Subtle movement
+        });
+    });
+
+    // Real-Time Validation Example (Basic)
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    const usernameError = document.getElementById('username-error');
+    const usernameSuccess = document.getElementById('username-success');
+    const passwordError = document.getElementById('password-error');
+    const passwordSuccess = document.getElementById('password-success');
+
+    usernameInput.addEventListener('input', () => {
+        if (usernameInput.value.length < 3) {
+            usernameError.style.display = 'block';
+            usernameSuccess.style.display = 'none';
+        } else {
+            usernameError.style.display = 'none';
+            usernameSuccess.style.display = 'block';
+        }
+    });
+
+    passwordInput.addEventListener('input', () => {
+        if (passwordInput.value.length < 8) {
+            passwordError.style.display = 'block';
+            passwordSuccess.style.display = 'none';
+        } else {
+            passwordError.style.display = 'none';
+            passwordSuccess.style.display = 'block';
+        }
+    });
+</script>
+{% endblock %}

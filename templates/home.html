@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload an Image</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Times New Roman', serif; /* All fonts set to Times New Roman */
+            background: linear-gradient(135deg, #6e8efb, #a777e3); /* Neon gradient background */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #ffffff; /* White text */
+            overflow: hidden; /* Hide overflow for animations */
+        }
+
+        /* Star Animation */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .stars span {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #39ff14; /* Bright green neon stars */
+            border-radius: 50%;
+            box-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; /* Neon glow effect */
+            animation: float-stars 10s infinite ease-in-out;
+        }
+
+        @keyframes float-stars {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Upload Container */
+        .upload-container {
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
+            backdrop-filter: blur(10px); /* Frosted glass effect */
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 700px; /* Increased width */
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Heading */
+        h2 {
+            font-family: 'Cursive', cursive; /* Unique font for heading */
+            font-size: 42px; /* Larger heading size */
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            color: #ffffff; /* White text */
+            text-transform: uppercase; /* Capitalize the title */
+        }
+
+        /* Emojis */
+        .emoji {
+            font-size: 60px; /* Bigger emojis */
+            margin-bottom: 30px;
+            color: #ffffff; /* White text */
+        }
+
+        /* Project Content */
+        .project-info {
+            font-size: 22px; /* Slightly larger font size */
+            color: #ffffff; /* White text */
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin: 15px 0 10px;
+            font-size: 24px; /* Larger label size */
+            font-weight: bold;
+            color: #ffffff; /* White text */
+            text-transform: capitalize; /* Capitalize first letter */
+        }
+
+        /* File Input */
+        input[type="file"] {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px solid #ffffff; /* White border */
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+            color: #ffffff; /* White text */
+            font-size: 18px; /* Larger input text */
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: #cccccc; /* Highlight border on hover */
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ffffff; /* White button */
+            color: #000000; /* Black text */
+            border: none;
+            border-radius: 10px;
+            font-size: 26px; /* Larger button text */
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #cccccc; /* Light gray on hover */
+            transform: scale(1.05); /* Slightly enlarge the button */
+        }
+
+        /* Real-Time Feedback */
+        .error-message {
+            color: #ff3b2f; /* Red error color */
+            font-size: 20px; /* Larger error message */
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none; /* Hidden by default */
+        }
+
+        .success-message {
+            color: #3cb371; /* Green success color */
+            font-size: 20px; /* Larger success message */
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none; /* Hidden by default */
+        }
+
+        /* Logout Button */
+        .logout-button {
+            position: absolute;
+            top: 20px;
+            right: 1px;
+            padding: 10px 20px;
+            background-color: #ffffff; /* White button */
+            color: #000000; /* Black text */
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .logout-button:hover {
+            background-color: #cccccc; /* Light gray on hover */
+            transform: scale(1.05); /* Slightly enlarge the button */
+        }
+
+        /* Cursor Glow */
+        .cursor-glow {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #39ff14; /* Bright green neon color */
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; /* Neon glow effect */
+        }
+    </style>
+</head>
+<body>
+    <!-- Star Animation -->
+    <div class="stars" id="stars"></div>
+
+    <div class="upload-container">
+        <!-- Logout Button -->
+        <button class="logout-button">Logout</button>
+
+        <h2>Upload an Image 📁</h2>
+        <div class="emoji">📸✨🎨</div>
+        <div class="project-info">
+            Welcome to our project upload section! Here, you can share your creative work with us.
+            Whether it's a photo, artwork, or design, we'd love to see it. Let's collaborate and bring ideas to life! 💡
+        </div>
+        <form method="POST" enctype="multipart/form-data">
+            <label for="file">Choose an image:</label>
+            <input type="file" id="file" name="file" accept="image/*" required>
+            <div class="error-message" id="file-error">Please select a valid image file.</div>
+            <div class="success-message" id="file-success">Image selected successfully! ✅</div>
+            <button type="submit">Upload 🚀</button>
+        </form>
+    </div>
+
+    <script>
+        // Generate Stars Dynamically
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('span');
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 10}s`;
+            star.style.width = `${Math.random() * 10 + 5}px`;
+            star.style.height = `${Math.random() * 10 + 5}px`;
+            starsContainer.appendChild(star);
+        }
+
+        // Cursor Glow Animation
+        const cursorGlow = document.createElement('div');
+        cursorGlow.classList.add('cursor-glow');
+        document.body.appendChild(cursorGlow);
+
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+        });
+    </script>
+</body>
+</html>
